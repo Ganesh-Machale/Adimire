@@ -22,4 +22,9 @@ export const getCareers = async () => {
   return response.data;
 };
 
+export const applyForCareer = async (data) => {
+  const response = await API.post('/careers/apply', data);
+  return response.data;
+};
+
 export default API;

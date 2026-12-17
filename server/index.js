@@ -3,7 +3,8 @@ const cors = require('cors');
 const dotenv = require('dotenv');
 const connectDB = require('./config/db');
 const Service = require('./models/Service');
-const { services } = require('./data/seedData');
+const Career = require('./models/Career');
+const { services, careers } = require('./data/seedData');
 
 // Load env vars
 dotenv.config();
@@ -17,19 +18,25 @@ const app = express();
 app.use(cors({ origin: 'http://localhost:3000' }));
 app.use(express.json());
 
-// Seed services on startup if collection is empty
-const seedServices = async () => {
+// Seed initial services & careers on startup if collections are empty
+const seedDatabase = async () => {
   try {
-    const count = await Service.countDocuments();
-    if (count === 0) {
+    const serviceCount = await Service.countDocuments();
+    if (serviceCount === 0) {
       await Service.insertMany(services);
       console.log('Services seeded successfully');
     }
+
+    const careerCount = await Career.countDocuments();
+    if (careerCount === 0) {
+      await Career.insertMany(careers);
+      console.log('Careers seeded successfully');
+    }
   } catch (error) {
-    console.error('Error seeding services:', error.message);
+    console.error('Error seeding database:', error.message);
   }
 };
-seedServices();
+seedDatabase();
 
 // Routes
 app.use('/api/services', require('./routes/serviceRoutes'));

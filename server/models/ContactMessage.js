@@ -15,6 +15,18 @@ const contactMessageSchema = new mongoose.Schema({
     type: String,
     trim: true,
   },
+  company: {
+    type: String,
+    trim: true,
+  },
+  service: {
+    type: String,
+    trim: true,
+  },
+  budget: {
+    type: String,
+    trim: true,
+  },
   subject: {
     type: String,
     required: true,
@@ -23,6 +35,10 @@ const contactMessageSchema = new mongoose.Schema({
   message: {
     type: String,
     required: true,
+  },
+  emailSent: {
+    type: Boolean,
+    default: false,
   },
   createdAt: {
     type: Date,

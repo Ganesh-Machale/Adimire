@@ -1,9 +1,17 @@
 const mongoose = require('mongoose');
 
 const serviceSchema = new mongoose.Schema({
+  slug: {
+    type: String,
+    trim: true,
+  },
   title: {
     type: String,
     required: true,
+    trim: true,
+  },
+  tagline: {
+    type: String,
     trim: true,
   },
   description: {
@@ -17,6 +25,10 @@ const serviceSchema = new mongoose.Schema({
   features: {
     type: [String],
     required: true,
+  },
+  techStack: {
+    type: [String],
+    default: [],
   },
   category: {
     type: String,

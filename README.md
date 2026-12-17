@@ -108,7 +108,18 @@ Ensure `server/.env` exists (note: `.env` files are excluded in `.gitignore` whe
 ```env
 PORT=5000
 MONGODB_URI=mongodb://localhost:27017/adimire
+
+# Nodemailer SMTP configuration for direct delivery to HR (hrd@adimire.com)
+HR_EMAIL=hrd@adimire.com
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=587
+SMTP_SECURE=false
+SMTP_USER=your-email@gmail.com
+SMTP_PASS=your-app-password
+SMTP_FROM=your-email@gmail.com
 ```
+
+> **Gmail SMTP Tip:** For `SMTP_USER` / `SMTP_PASS` with Gmail, generate a 16-character **App Password** in your Google Account security settings (with 2-Step Verification enabled) rather than using your regular Gmail password. Once configured, every Contact Us and Career submission will be emailed directly to `hrd@adimire.com` via Nodemailer.
 
 ---
 
