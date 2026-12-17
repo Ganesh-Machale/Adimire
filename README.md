@@ -1,82 +1,219 @@
-# 🚀 Adimire Ent — IT Services & Digital Solutions Website
+# Adimire Ent — IT Services & Digital Solutions Website
 
-A full-stack MERN (MongoDB, Express, React, Node.js) website for **Adimire Ent**, an IT services company offering web development, mobile apps, digital marketing, and custom software solutions.
+A full-stack **MERN** (MongoDB, Express, React, Node.js) web application for **Adimire Ent**, an IT services and software solutions company. Built with an interactive **Three.js 3D WebGL UI**, glassmorphic styling, and RESTful API integration.
 
-## 📁 Project Structure
+---
 
-```
+## Tech Stack
+
+- **Frontend:** React 18, React Router v6 (`react-router-dom`), Three.js (`three`), Axios, React Icons (`react-icons`), custom CSS3 (3D perspective tilt, specular glare, glassmorphism)
+- **Backend:** Node.js, Express.js (`express`), Mongoose (`mongoose`), CORS (`cors`), dotenv (`dotenv`), Nodemon (`nodemon`)
+- **Database:** MongoDB (`mongodb://localhost:27017/adimire`)
+- **Tooling:** `concurrently` to run backend and frontend together
+
+---
+
+## Project Structure
+
+```text
 Adimire/
-├── client/          # React frontend (port 3000)
+├── client/                         # React frontend (port 3000)
 │   ├── public/
-│   └── src/
-│       ├── components/   # Navbar, Footer, ServiceCard, HeroSection, ContactForm
-│       ├── pages/        # Home, Services, ContactUs, Career
-│       ├── services/     # API configuration (Axios)
-│       └── styles/       # CSS files
-├── server/          # Express backend (port 5000)
-│   ├── config/      # Database connection
-│   ├── controllers/ # Route handlers
-│   ├── data/        # Seed data for services
-│   ├── models/      # Mongoose schemas
-│   └── routes/      # API routes
-└── package.json     # Root scripts
+│   │   ├── favicon.ico
+│   │   ├── favicon.png
+│   │   ├── index.html
+│   │   ├── logo-transparent.png
+│   │   └── logo.png
+│   ├── src/
+│   │   ├── assets/                 # Brand logo assets
+│   │   ├── components/
+│   │   │   ├── ContactForm.js
+│   │   │   ├── Footer.js
+│   │   │   ├── HeroSection.js
+│   │   │   ├── Navbar.js           # Sticky navbar: Home, Services, Contact Us, Career
+│   │   │   ├── ServiceCard.js      # 3D tilt cards with dynamic glare
+│   │   │   ├── ThreeBackgroundCanvas.js
+│   │   │   └── ThreeHeroCanvas.js  # Interactive WebGL 3D hero scene
+│   │   ├── pages/
+│   │   │   ├── Career.js
+│   │   │   ├── ContactUs.js
+│   │   │   ├── Home.js             # Includes Services preview section
+│   │   │   └── Services.js         # Full Services showcase with features
+│   │   ├── services/
+│   │   │   └── api.js              # Axios client (http://localhost:5000/api)
+│   │   ├── styles/                 # Component and page stylesheets
+│   │   ├── App.js
+│   │   └── index.js
+│   └── package.json
+├── server/                         # Express + MongoDB backend (port 5000)
+│   ├── config/
+│   │   └── db.js                   # MongoDB connection
+│   ├── controllers/
+│   │   ├── careerController.js
+│   │   ├── contactController.js
+│   │   └── serviceController.js
+│   ├── data/
+│   │   └── seedData.js             # Initial 6 IT services
+│   ├── models/
+│   │   ├── Career.js
+│   │   ├── ContactMessage.js
+│   │   └── Service.js
+│   ├── routes/
+│   │   ├── careerRoutes.js
+│   │   ├── contactRoutes.js
+│   │   └── serviceRoutes.js
+│   ├── .env                        # Environment variables (ignored by Git)
+│   ├── index.js                    # Express server & auto-seed on startup
+│   └── package.json
+├── .gitignore
+├── package.json                    # Root scripts
+└── README.md
 ```
 
-## 🛠️ Setup & Installation
+---
 
-### Prerequisites
-- **Node.js** v18+
+## Prerequisites
+
+- **Node.js** (v18 or higher recommended) and **npm**
 - **MongoDB** running locally on `mongodb://localhost:27017`
 
-### Install Dependencies
+---
+
+## Setup & Installation
+
+### 1. Clone and Install Dependencies
+
+From the project root (`Adimire/`):
 
 ```bash
-# Install root dependencies
+# Install root dev dependencies (concurrently)
 npm install
 
-# Install both client and server dependencies
+# Install both server and client dependencies
 npm run install-all
 ```
 
-### Run the Application
+Or install each workspace manually:
 
 ```bash
-# Run both frontend and backend concurrently
-npm run dev
-
-# Or run them separately:
-npm run server    # Backend on http://localhost:5000
-npm run client    # Frontend on http://localhost:3000
+npm install
+cd server && npm install
+cd ../client && npm install
 ```
 
-## 📄 Pages
+### 2. Configure Environment Variables
+
+Ensure `server/.env` exists (note: `.env` files are excluded in `.gitignore` when cloning fresh):
+
+```env
+PORT=5000
+MONGODB_URI=mongodb://localhost:27017/adimire
+```
+
+---
+
+## Running the Project
+
+### Option 1: Run Both Frontend and Backend Together (Recommended)
+
+From the root directory (`Adimire/`):
+
+```bash
+npm run dev
+```
+
+- **Frontend:** [http://localhost:3000](http://localhost:3000)
+- **Backend API:** [http://localhost:5000](http://localhost:5000)
+
+On backend startup, if the `services` collection in MongoDB is empty, `server/index.js` automatically seeds the 6 core IT services from `server/data/seedData.js`.
+
+### Option 2: Run in Separate Terminals
+
+**Terminal 1 — Backend:**
+```bash
+cd server
+npm run dev
+```
+
+**Terminal 2 — Frontend:**
+```bash
+cd client
+npm start
+```
+
+### Production Build (Frontend)
+
+To create an optimized production bundle inside `client/build/`:
+
+```bash
+cd client
+npm run build
+```
+
+---
+
+## Pages & Navigation
+
+The sticky navigation bar includes **Home**, **Services**, **Contact Us**, and **Career**. Services are displayed on **both** the Home page and the dedicated Services page.
 
 | Page | Route | Description |
 |------|-------|-------------|
-| Home | `/` | Hero section, services preview, why choose us, CTA |
-| Services | `/services` | Full service cards with features |
-| Contact Us | `/contact` | Contact form + company info |
-| Career | `/career` | Job listings |
+| Home | `/` | Interactive 3D Three.js hero, 6 core IT services preview, engineering pillars, and CTA |
+| Services | `/services` | Full breakdown of all 6 IT services with detailed feature lists |
+| Contact Us | `/contact` | Contact inquiry form (`POST /api/contact`) + company contact details |
+| Career | `/career` | Active job listings (`GET /api/careers`) and application handling |
 
-## 🔌 API Endpoints
+---
+
+## Core Services Offered
+
+1. **Web & E-commerce** — Corporate websites, CMS websites, online stores, portals, and landing pages
+2. **Applications** — Web applications, mobile apps, dashboards, APIs, and system integrations
+3. **Digital Growth** — SEO, digital marketing, paid campaigns, lead generation, and analytics
+4. **Creative & Brand** — UI/UX, brochures, brand assets, campaign creatives, and content
+5. **Cloud & Support** — Hosting setup, SSL, maintenance, security updates, backups, and support
+6. **Custom Software** — Business workflow automation, CRM/ERP, and industry-specific systems
+
+---
+
+## API Endpoints
+
+Base URL: `http://localhost:5000/api` (CORS configured for `http://localhost:3000`)
 
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| GET | `/api/services` | Get all services |
-| GET | `/api/services/:id` | Get single service |
-| POST | `/api/contact` | Submit contact form |
-| GET | `/api/careers` | Get active job listings |
-| POST | `/api/careers/apply` | Submit job application |
+| `GET` | `/` | Health check (`{ message: "Adimire API is running" }`) |
+| `GET` | `/api/services` | Fetch all services |
+| `GET` | `/api/services/:id` | Fetch a single service by ID |
+| `POST` | `/api/contact` | Submit a contact form message |
+| `GET` | `/api/careers` | Fetch active job listings |
+| `POST` | `/api/careers/apply` | Submit a career application |
 
-## 🎨 Services Offered
+---
 
-1. **Web & E-commerce** — Corporate websites, CMS, online stores, portals
-2. **Applications** — Web apps, mobile apps, dashboards, APIs
-3. **Digital Growth** — SEO, digital marketing, paid campaigns, analytics
-4. **Creative & Brand** — UI/UX, brochures, brand assets, content
-5. **Cloud & Support** — Hosting, SSL, maintenance, security, backups
-6. **Custom Software** — Workflow automation, CRM/ERP, industry systems
+## Contact Information
 
-## 📝 License
+- **Contact Person:** Adimire Head
+- **Email:** `hrd@adimire.com`
+- **Phone / WhatsApp:** `+91 90110 50894`
+- **Location:** Pune, Maharashtra, India
 
-© 2024 Adimire Ent. All rights reserved.
+---
+
+## Troubleshooting
+
+- **`'react-scripts' is not recognized` when running `npm start`:**
+  - **Do not run `npm audit fix --force`** inside `client/`, as it can downgrade `react-scripts` to `^0.0.0`.
+  - Verify `client/package.json` uses `"react-scripts": "5.0.1"` and `"react-router-dom": "^6.20.0"`, then run `cd client && npm install`.
+- **`Error: listen EADDRINUSE: address already in use :::5000`:**
+  - Another Node process is already listening on port `5000`. Stop the existing Node server process or free port `5000` before starting `npm run server`.
+- **MongoDB connection errors:**
+  - Ensure the local MongoDB service is running on `mongodb://localhost:27017`. Note that the frontend includes fallback service data so the UI can still render if the backend database is offline, though contact form submissions require the backend and MongoDB to be active.
+- **Pushing to GitHub:**
+  - `.gitignore` excludes `node_modules/`, `client/build/`, and `server/.env` so large dependency packs and environment files are not committed to Git.
+
+---
+
+## License
+
+© 2026 Adimire Ent. All rights reserved.
